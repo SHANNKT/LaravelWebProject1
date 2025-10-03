@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coffee To Go</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdf6f0;
+      color: #96A78D;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #96A78D;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      font-family: 'Georgia', serif;
+      font-size: 1.8rem;
+      font-weight: bold;
+      cursor: default;
+    }
+
+    .logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1.8rem;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #d2b48c;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1350&q=80') no-repeat center/cover;
+      height: 400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+      flex-direction: column;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 600px;
+    }
+
+    /* Main container */
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    /* Products Section */
+    #products h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      color: #96A78D;
+    }
+
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 1.8rem;
+    }
+
+    .product {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 3px 7px rgba(0,0,0,0.1);
+      padding: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .product:hover {
+      transform: translateY(-6px);
+    }
+
+    .product img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 0.8rem;
+    }
+
+    .product h3 {
+      color: #96A78D;
+      margin-bottom: 0.5rem;
+    }
+
+    .product p {
+      font-size: 0.95rem;
+      margin-bottom: 0.7rem;
+      color: #7d6b5c;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #b2691e;
+      font-size: 1.1rem;
+    }
+
+    /* Testimonials Section */
+    #testimonials h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      color: #96A78D;
+    }
+
+    .testimonials-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .testimonial {
+      background: #fff3e6;
+      border-radius: 10px;
+      box-shadow: 0 3px 7px rgba(0,0,0,0.1);
+      padding: 1.2rem 1.5rem;
+      max-width: 350px;
+      font-style: italic;
+      color: #96A78D;
+      position: relative;
+    }
+
+    .testimonial::before {
+      content: "“";
+      font-size: 3rem;
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      color: #b2691e;
+      opacity: 0.3;
+    }
+
+    .testimonial p {
+      margin-bottom: 1rem;
+    }
+
+    .testimonial .author {
+      font-weight: 700;
+      font-style: normal;
+      text-align: right;
+      color: #96A78D;
+    }
+
+    /* About Us Section */
+    #about h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      color: #96A78D;
+    }
+
+    #about p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: #96A78D;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1rem 0;
+      color: #96A78D;
+      border-top: 1px solid #ddd;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    /* Responsive Nav */
+    @media (max-width: 600px) {
+      nav {
+        font-size: 0.9rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+
+    /* Contact */
+    #contact {
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    #contact h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #96A78D;
+    }
+
+    #contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #contact label {
+      font-weight: 600;
+      color: #96A78D;
+    }
+
+    #contact input, 
+    #contact textarea {
+      padding: 0.7rem;
+      border: 1px solid #d9a066;
+      border-radius: 5px;
+      font-size: 1rem;
+      resize: vertical;
+    }
+
+    #contact button {
+      background: #96A78D;
+      color: #fff;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    #contact button:hover {
+      background: #d9a066;
+      color: #96A78D;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1rem 0;
+      background: black;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .product-list {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="kitee.jpg" alt="Coffee Cup Logo" />
+    Coffee to Go
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Product</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact us</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Welcome to Coffee To Go</h1>
+  <p>Your perfect cup, every time.</p>
+</section>
+
+<main>
+
+  <section id="products">
+    <h2>Our Products</h2>
+    <div class="product-list">
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=80" alt="Espresso" />
+        <h3>Espresso</h3>
+        <p>A rich, intense shot of pure coffee goodness.</p>
+        <div class="price">₱79</div>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80" alt="Cappuccino" />
+        <h3>Cappuccino</h3>
+        <p>Creamy and frothy, a true classic delight.</p>
+        <div class="price">₱100</div>
+      </div>
+      <div class="product">
+        <img src="https://cafedeoro-rw.com/wp-content/uploads/2017/10/MatchaLatte_1.jpg" alt="Latte" />
+        <h3>Matcha</h3>
+        <p>Dirty Matcha.</p>
+        <div class="price">$4.95</div>
+      </div>
+      <div class="product">
+        <img src="https://www.allrecipes.com/thmb/FpQZqEXcyxSTBFHcm-hJYbNHAlk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/2400302-mocha-semifreddo-chef-john-4454b70e6f9b41ad93cdefc091566cc3.jpeg" alt="Mocha" />
+        <h3>Mocha</h3>
+        <p>Chocolate-infused coffee with a sweet finish.</p>
+        <div class="price">$5.25</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonials-list">
+      <div class="testimonial">
+        <p>The best coffee I've ever tasted! Fresh, aromatic, and perfectly brewed every time.</p>
+        <div class="author">— Sarah L.</div>
+      </div>
+      <div class="testimonial">
+        <p>A cozy place with amazing flavors. The staff is friendly and the atmosphere is great!</p>
+        <div class="author">— James T.</div>
+      </div>
+      <div class="testimonial">
+        <p>I love their mocha — just the right amount of chocolate and coffee balance.</p>
+        <div class="author">— Emma K.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+      <h2>Contact Us</h2>
+      <form>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your email" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message here" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+</main>
+
+<footer>
+  &copy; 2024 Coffee Delight. All Rights Reserved.
+</footer>
+
+</body>
+</html>
